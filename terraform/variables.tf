@@ -59,3 +59,9 @@ variable "airtable_base_id" {
   description = "Airtable base with the Deployments table. An identifier, not a credential (the token is in Secrets Manager); set in terraform.tfvars."
   type        = string
 }
+
+variable "index_code" {
+  description = "University index code central IT bills this stack's AWS costs to (mco-aws catalog/index-codes.yml)"
+  type        = string
+  default     = "MFR044"
+}

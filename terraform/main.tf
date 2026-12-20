@@ -41,6 +41,8 @@ provider "aws" {
       Project   = var.project_name
       ManagedBy = "terraform"
       Repo      = var.github_repo
+      Stack     = "mesonet-aq"
+      IndexCode = var.index_code
     }
   }
 }
