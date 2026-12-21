@@ -21,7 +21,9 @@ module "pipeline" {
   security_group_ids = var.security_group_ids
   assign_public_ip   = false
 
-  alarm_sns_topic_arn = data.aws_sns_topic.ops_alerts.arn
+  # No alarm_sns_topic_arn: the module's alarm watches the whole default
+  # schedule group, which mco-aws account-baseline's
+  # scheduler-default-group-failures covers once for every schedule.
 
   environment = {
     TZ                  = "UTC" # the pipeline reasons in UTC days; the app renders Mountain
